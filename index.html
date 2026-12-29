@@ -101,6 +101,10 @@ section { padding-top: 64px; scroll-margin-top: 50px; }
 .corps ul.points { margin: 0 0 14px; padding-left: 0; list-style: none; }
 .corps ul.points li { position: relative; padding-left: 20px; margin-bottom: 6px; color: #d3d2ce; }
 .corps ul.points li::before { content: "›"; position: absolute; left: 4px; color: var(--accent); font-family: var(--mono); }
+.recit { margin: 0 0 16px; border-top: 1px solid var(--ligne); }
+.recit div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 16px; padding: 11px 0; border-bottom: 1px solid var(--ligne); }
+.recit dt { font: 500 13px/1.75 var(--mono); color: var(--accent); }
+.recit dd { margin: 0; max-width: 66ch; color: #d3d2ce; }
 .pile { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 14px 0 18px; }
 .pile li { font: 12.5px var(--mono); color: var(--doux); border: 1px solid var(--ligne); border-radius: 4px; padding: 2px 8px; }
 .ouvrir { display: inline-block; font: 500 14px var(--mono); color: var(--fond); background: var(--accent); text-decoration: none; border-radius: 6px; padding: 9px 14px; transition: transform .15s; }
@@ -235,6 +239,7 @@ footer .invite { margin: 0 0 10px; }
   .chiffres { grid-template-columns: 1fr; }
   .accroche { grid-template-columns: 1fr; }
   .galerie { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 10px; }
+  .recit div { grid-template-columns: 1fr; }
   .galerie .telephone { border-width: 4px; border-radius: 14px; }
   .grille { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
   .grille .fichier { flex: 0 0 84%; scroll-snap-align: start; }
@@ -414,14 +419,18 @@ footer .invite { margin: 0 0 10px; }
         <h3>Facturation freelance</h3>
         <p class="meta">depuis août 2026</p>
         <p>Ma propre application de facturation, pensée pour un freelance à Madagascar et paramétrable pour n'importe quel pays.</p>
-        <ul class="points">
-          <li>Devis, factures, acomptes, avoirs, abonnements, suivi du temps passé et relances d'impayés.</li>
-          <li>Identifiants NIF, STAT et RCS, RIB malgache et Mobile Money, montants en Ariary et en toutes lettres.</li>
-          <li>Facture électronique Factur-X (norme EN 16931), double authentification, accès réservé au propriétaire.</li>
-        </ul>
+        <div class="galerie">
+          <figure><div class="navigateur"><img src="images/facturation-1-facture.jpg" alt="Une facture fictive de 5 700 000 Ar, à moitié payée, avec NIF, STAT et RCS, et le choix entre cinq modèles"></div><figcaption>Une facture fictive, payée à moitié.</figcaption></figure>
+          <figure><div class="telephone"><img src="images/facturation-2-mobile.jpg" alt="Le tableau de bord sur téléphone : montants facturés, encaissés, en attente et en retard"></div><figcaption>Le suivi sur téléphone.</figcaption></figure>
+        </div>
+        <dl class="recit">
+          <div><dt>Le problème</dt><dd>Facturer depuis Madagascar, c'est jongler entre l'Ariary et les devises, avec NIF, STAT, RCS, Mobile Money et le montant écrit en toutes lettres.</dd></div>
+          <div><dt>Le choix difficile</dt><dd>Des comptes toujours justes. Les montants sont calculés en nombres entiers, jamais en nombres à virgule. Le numéro d'une facture n'est réservé qu'à sa validation : un brouillon abandonné ne laisse aucun trou dans la suite.</dd></div>
+          <div><dt>Le résultat</dt><dd>Elle me sert pour mes vraies factures, du devis à la relance. Elle produit aussi la facture électronique Factur-X, et plus de 120 contrôles automatiques surveillent l'ensemble.</dd></div>
+        </dl>
         <ul class="pile"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Vercel</li></ul>
         <a class="ouvrir" href="https://github.com/DiabloBsr/facturation-freelance">voir le code</a>
-        <p class="note">L'application en ligne contient de vraies factures : elle n'est donc pas montrée ici. Le dépôt publié en est une copie sans données réelles.</p>
+        <p class="note">Captures faites avec une entreprise et des clients inventés. L'application en ligne contient de vraies factures : elle reste privée.</p>
       </div>
     </article>
     <article class="fichier apparait" id="p-dominos">
@@ -434,14 +443,14 @@ footer .invite { margin: 0 0 10px; }
           <figure><div class="navigateur"><img src="images/dominos-clan-3-partie.jpg" alt="Une partie de dominos entre trois joueurs fictifs, un quatrième en file d'attente"></div><figcaption>Une partie à trois, un quatrième dans la file.</figcaption></figure>
           <figure><div class="telephone"><img src="images/dominos-clan-4-partie-mobile.jpg" alt="La même partie vue depuis un téléphone"></div><figcaption>La même partie sur téléphone.</figcaption></figure>
         </div>
-        <ul class="points">
-          <li>Le serveur arbitre tout : distribution, tours, pendules des échecs, dé du Ludo. Aucun joueur ne peut tricher depuis son navigateur.</li>
-          <li>Reprise de session, amis et invitations, réactions et chat, voix ciblée.</li>
-          <li>Moteur de jeu séparé et testé, dans un monorepo client, serveur et moteur.</li>
-        </ul>
+        <dl class="recit">
+          <div><dt>Le problème</dt><dd>Jouer en ligne, mais surtout rester ensemble : se parler, réagir, et regarder la partie en attendant son tour.</dd></div>
+          <div><dt>Le choix difficile</dt><dd>Masquer les dominos adverses à l'écran ne suffit pas : on peut les lire dans le navigateur. Le serveur ne les envoie donc jamais à un joueur pendant la manche. Pour la voix, j'ai écarté la liaison directe entre téléphones : à dix, chacun enverrait neuf flux. En passant par un serveur LiveKit, il n'en envoie qu'un.</dd></div>
+          <div><dt>Le résultat</dt><dd>Trois jeux, des salons jusqu'à 24 personnes, et un moteur vérifié par 92 tests, dont 450 parties de dominos jouées au hasard.</dd></div>
+        </dl>
         <ul class="pile"><li>React</li><li>TypeScript</li><li>Socket.io</li><li>LiveKit</li><li>chess.js</li><li>Docker</li></ul>
         <div class="actions"><a class="ouvrir" href="https://dominos-clan.onrender.com">ouvrir le jeu</a><a class="ouvrir second" href="https://github.com/DiabloBsr/dominos-clan">voir le code</a></div>
-        <p class="note">Hébergement gratuit : après une pause, le premier chargement peut prendre une minute. Une partie se joue à deux au moins.</p>
+        <p class="note">Hébergement gratuit : après une pause, le premier chargement peut prendre une minute. Les dominos et le Ludo se jouent à deux au moins ; aux échecs, on peut affronter l'ordinateur.</p>
       </div>
     </article>
   </section>
@@ -604,7 +613,7 @@ footer .invite { margin: 0 0 10px; }
   // Technos : une diapositive par techno, avec les projets faits avec elle.
   const PROJETS = {
     voix: ["Claude Voix", "parler avec Claude Code"], collecte: ["Collecte", "enquêtes de terrain", "images/collecte-2-donnees.jpg"],
-    facturation: ["Facturation", "devis et factures"], dominos: ["Domino's Clan", "jeux entre amis", "images/dominos-clan-3-partie.jpg"],
+    facturation: ["Facturation", "devis et factures", "images/facturation-1-facture.jpg"], dominos: ["Domino's Clan", "jeux entre amis", "images/dominos-clan-3-partie.jpg"],
     secure: ["Secure Chat", "messagerie chiffrée"], village: ["Village Virtuel", "carte des villages"],
     hujra: ["HUJRA", "gestion du personnel"], raycash: ["Raycash", "tri des déchets, en groupe"],
   };
