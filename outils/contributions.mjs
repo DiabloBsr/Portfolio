@@ -31,6 +31,7 @@ const releves = await Promise.all(COMPTES.map(relever));
 const dates = [...new Set(releves.flatMap((r) => Object.keys(r)))].sort();
 const sortie = {
   releve: new Date().toISOString().slice(0, 10),
+  heure: new Date().toISOString().slice(11, 16) + " UTC",
   debut: dates[0],
   comptes: Object.fromEntries(COMPTES.map((c, i) => [c, dates.map((d) => releves[i][d] ?? 0)])),
 };
