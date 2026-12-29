@@ -1,0 +1,32 @@
+# Relève chaque jour les contributions GitHub et republie la page.
+name: contributions
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: contributions
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node outils/contributions.mjs
+      - name: Enregistrer et republier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add donnees/contributions.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Contributions : relevé du $(date -u +%F)"
+          git push
+          # Un envoi fait par une action ne relance pas toujours la publication du site.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
