@@ -26,13 +26,13 @@
     const reponses = [];
     parJour.forEach((nombre, j) => {
       for (let i = 0; i < nombre; i++) {
-        const n = reponses.length, choix = (options, pas) => options[(n * pas + j) % options.length];
+        const n = reponses.length, choix = (options, graine) => { const x = Math.sin((n + 1) * 12.9898 + graine * 78.233) * 43758.5453; return options[Math.floor((x - Math.floor(x)) * options.length)]; };
         reponses.push({
           id: "demo-" + n, questionnaireId: enquete,
           submittedAt: new Date(maintenant - (parJour.length - j) * jour).setHours(8 + i, (n * 17) % 60, 0, 0),
           answers: {
-            age: String(19 + (n * 13) % 52), commune: choix(questions[1].options, 2), source: choix(questions[2].options, 3),
-            trajet: String(5 + (n * 7) % 40), traitement: [choix(questions[4].options, 1)], coupures: choix(questions[5].options, 2), besoin: choix(besoins, 3),
+            age: String(19 + (n * 13) % 52), commune: choix(questions[1].options, 1), source: choix(questions[2].options, 2),
+            trajet: String(5 + (n * 7) % 40), traitement: [choix(questions[4].options, 3)], coupures: choix(questions[5].options, 4), besoin: choix(besoins, 5),
           },
         });
       }
