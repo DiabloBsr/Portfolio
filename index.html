@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FANOMEZANTSOA Bassir Olivio — Portfolio</title>
-<meta name="description" content="Développeur IA (Claude) et web à Antananarivo : projets personnels, captures et code source.">
+<title>Olivio Fanomezantsoa, développeur IA et web · Antananarivo</title>
+<meta name="description" content="Applications web et mobiles, agents IA et automatisations. Des projets à essayer, avec leur code.">
+<link rel="canonical" href="https://diablobsr.github.io/Portfolio/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://diablobsr.github.io/Portfolio/">
+<meta property="og:title" content="Olivio Fanomezantsoa, développeur IA et web · Antananarivo">
+<meta property="og:description" content="Applications web et mobiles, agents IA et automatisations. Des projets à essayer, avec leur code.">
+<meta property="og:image" content="https://diablobsr.github.io/Portfolio/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Olivio Fanomezantsoa, développeur IA et web, avec deux captures de ses applications">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo.svg">
+<link rel="apple-touch-icon" href="images/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -14,7 +26,7 @@
 /* Direction « console Claude » : un terminal sombre, des projets ouverts comme des fichiers, un accent orange. */
 :root {
   color-scheme: dark;
-  --fond: #0f1012; --fond-2: #141518; --carte: #17181b; --ligne: #2a2c31; --texte: #e7e6e2; --doux: #9a9ea6; --faible: #6c7079;
+  --fond: #0f1012; --fond-2: #141518; --carte: #17181b; --ligne: #2a2c31; --texte: #e7e6e2; --doux: #9a9ea6; --faible: #868a93;
   --accent: #e3895a; --accent-doux: #3a2418; --vert: #7fc28a;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --corps: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
@@ -66,15 +78,16 @@ h1 span { display: block; color: var(--doux); font-weight: 500; }
 
 /* Navigation collante */
 .sommaire { position: sticky; top: 0; z-index: 20; background: rgba(15, 16, 18, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ligne); padding-top: env(safe-area-inset-top, 0px); }
-.sommaire .page { display: flex; gap: 4px 20px; overflow-x: auto; scrollbar-width: none; padding-block: 12px; }
-.sommaire a { font: 13px var(--mono); color: var(--faible); text-decoration: none; white-space: nowrap; }
+.sommaire .page { display: flex; gap: 4px 20px; overflow-x: auto; scrollbar-width: none; }
+.sommaire a { display: flex; align-items: center; min-height: 44px; flex: none; font: 13px var(--mono); color: var(--faible); text-decoration: none; white-space: nowrap; }
 .sommaire a::before { content: "./"; color: var(--ligne); }
 .sommaire a.actif, .sommaire a:hover { color: var(--accent); }
 
 /* Sections et fichiers */
 section { padding-top: 64px; scroll-margin-top: 50px; }
-.titre-section { margin: 0 0 6px; font: 600 15px var(--mono); color: var(--texte); }
-.titre-section::before { content: "$ "; color: var(--vert); }
+.commande { margin: 0 0 6px; font: 14px var(--mono); color: var(--faible); }
+.commande::before { content: "$ "; color: var(--vert); }
+.titre-section { margin: 0 0 6px; font: 700 clamp(22px, 3vw, 28px)/1.2 var(--mono); color: var(--texte); }
 .chapeau { margin: 0 0 20px; color: var(--doux); max-width: 64ch; }
 .fichier { background: var(--carte); border: 1px solid var(--ligne); border-radius: 10px; margin-bottom: 20px; overflow: hidden; transition: transform .25s ease, border-color .25s; transform-style: preserve-3d; }
 .fichier:hover { border-color: #3a3d44; }
@@ -102,6 +115,13 @@ section { padding-top: 64px; scroll-margin-top: 50px; }
 .schema svg { display: block; min-width: 680px; width: 100%; height: auto; }
 .schema .n { fill: var(--carte); stroke: var(--ligne); }
 .schema .n-acc { fill: var(--accent-doux); stroke: var(--accent); }
+.etapes { display: none; }
+.etapes div { position: relative; padding: 10px 14px; margin-bottom: 24px; text-align: center; font-size: 13.5px; color: var(--doux); background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px; }
+.etapes div.acc { background: var(--accent-doux); border-color: var(--accent); }
+.etapes b { display: block; font: 500 14px var(--mono); color: var(--texte); }
+.etapes div:not(:last-of-type)::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 24px; background: repeating-linear-gradient(var(--accent) 0 6px, transparent 6px 12px); background-size: 2px 12px; animation: descend 1.1s linear infinite; }
+@keyframes descend { to { background-position-y: 24px; } }
+.corps .etapes p { margin: -8px 0 0; font-size: 13.5px; text-align: center; color: var(--doux); }
 .schema text { fill: var(--texte); font: 13px var(--mono); }
 .schema .t2 { fill: var(--doux); font: 11.5px var(--corps); }
 .schema .lien { stroke: var(--accent); stroke-width: 2; fill: none; stroke-dasharray: 6 6; animation: coule 1.1s linear infinite; }
@@ -117,6 +137,8 @@ section { padding-top: 64px; scroll-margin-top: 50px; }
 .navigateur::before { content: ""; position: absolute; top: 9px; left: 12px; width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; box-shadow: 14px 0 #febc2e, 28px 0 #28c840; }
 .telephone { border: 7px solid #24262b; border-radius: 26px; overflow: hidden; background: #000; }
 .galerie img { display: block; width: 100%; height: auto; max-width: 100%; cursor: zoom-in; transition: transform .4s ease; }
+.agrandir { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.agrandir:focus-visible { outline-offset: -3px; }
 .galerie img:hover { transform: scale(1.015); }
 .galerie figcaption { font: 12.5px var(--mono); color: var(--faible); margin-top: 7px; }
 
@@ -203,15 +225,22 @@ footer .invite { margin: 0 0 10px; }
 @keyframes monte { from { opacity: .2; transform: translateY(22px); } }
 
 /* Zoom sur une capture */
-.zoom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(6, 7, 9, .9); cursor: zoom-out;
+.zoom { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; display: grid; place-items: center; background: rgba(6, 7, 9, .9); cursor: zoom-out;
   padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); animation: fondu .2s ease; }
 .zoom img { max-width: 100%; max-height: 90vh; border-radius: 10px; border: 1px solid var(--ligne); }
+.zoom .fermer { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 14px; min-height: 44px; padding: 0 14px; font: 14px var(--mono); color: var(--texte); background: var(--carte); border: 1px solid var(--ligne); border-radius: 6px; cursor: pointer; }
 @keyframes fondu { from { opacity: 0; } }
 
 @media (max-width: 760px) {
   .chiffres { grid-template-columns: 1fr; }
-  .galerie, .grille, .accroche { grid-template-columns: 1fr; }
+  .accroche { grid-template-columns: 1fr; }
+  .galerie { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 10px; }
+  .galerie .telephone { border-width: 4px; border-radius: 14px; }
+  .grille { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
+  .grille .fichier { flex: 0 0 84%; scroll-snap-align: start; }
   .apercu { display: none; }
+  .schema svg { display: none; }
+  .etapes { display: block; }
   .touches { flex-wrap: nowrap; overflow-x: auto; padding: 14px; scrollbar-width: none; }
   .touches button { flex: none; }
   .diapo { padding: 18px; }
@@ -220,7 +249,6 @@ footer .invite { margin: 0 0 10px; }
   .lecture { grid-column: 1 / -1; justify-self: start; }
   .tuile { flex-basis: 200px; }
   .totaux { grid-template-columns: 1fr; }
-  .galerie .telephone { max-width: 230px; }
   .corps { padding: 20px; }
   .entete { padding-top: 52px; }
 }
@@ -282,13 +310,14 @@ footer .invite { margin: 0 0 10px; }
 
 <nav class="sommaire" aria-label="Sections">
   <div class="page">
-    <a href="#technos">technos</a><a href="#ia">ia-avec-claude</a><a href="#donnees">donnees</a><a href="#web">applications-web</a><a href="#autres">autres-projets</a><a href="#activite">activite</a><a href="#parcours">parcours</a>
+    <a href="#technos">technos</a><a href="#ia">ia</a><a href="#donnees">données</a><a href="#web">applications</a><a href="#autres">autres-projets</a><a href="#activite">activité</a><a href="#parcours">parcours</a>
   </div>
 </nav>
 
 <main class="page">
   <section id="technos">
-    <h2 class="titre-section">ls technos/ --projets</h2>
+    <p class="commande" aria-hidden="true">ls technos/ --projets</p>
+    <h2 class="titre-section">Technologies et projets</h2>
     <p class="chapeau">Survolez ou choisissez une techno pour voir les projets faits avec elle.</p>
     <div class="vitrine" id="vitrine">
       <div class="touches" role="tablist" aria-label="Technologies" id="touches"></div>
@@ -306,7 +335,8 @@ footer .invite { margin: 0 0 10px; }
   </section>
 
   <section id="ia">
-    <h2 class="titre-section">ls ia-avec-claude/</h2>
+    <p class="commande" aria-hidden="true">ls ia-avec-claude/</p>
+    <h2 class="titre-section">L'IA avec Claude</h2>
     <p class="chapeau">Brancher Claude sur le travail réel, pour gagner du temps sans perdre en qualité.</p>
     <article class="fichier apparait" id="p-voix">
       <div class="onglet">claude-voix.md <span class="statut">projet personnel</span></div>
@@ -327,6 +357,13 @@ footer .invite { margin: 0 0 10px; }
             <path class="lien" d="M806 98 V135 H80 V100"/>
             <text class="t2" x="445" y="156" text-anchor="middle">Dès qu'une application utilise le micro, la voix se tait, puis reprend deux secondes après.</text>
           </svg>
+          <div class="etapes">
+            <div><b>je parle</b>dictée au micro</div>
+            <div><b>claude code</b>outils MCP, réponse</div>
+            <div class="acc"><b>claude haiku</b>réécrit pour l'oreille</div>
+            <div><b>voix neuronale</b>lit la réponse</div>
+            <p>Puis la boucle recommence. Dès qu'une application utilise le micro, la voix se tait.</p>
+          </div>
         </div>
         <ul class="points">
           <li>Un connecteur MCP d'une vingtaine d'outils (tâches, code, git, prise de notes) pour piloter le travail à la voix. Ce connecteur est privé : il n'est pas dans le dépôt public.</li>
@@ -341,7 +378,8 @@ footer .invite { margin: 0 0 10px; }
   </section>
 
   <section id="donnees">
-    <h2 class="titre-section">ls donnees/</h2>
+    <p class="commande" aria-hidden="true">ls donnees/</p>
+    <h2 class="titre-section">Collecte de données</h2>
     <p class="chapeau">Structurer l'information pour qu'une équipe s'en serve vraiment.</p>
     <article class="fichier apparait" id="p-collecte">
       <div class="onglet">collecte.tsx <span class="statut">projet personnel</span></div>
@@ -366,7 +404,8 @@ footer .invite { margin: 0 0 10px; }
   </section>
 
   <section id="web">
-    <h2 class="titre-section">ls applications-web/</h2>
+    <p class="commande" aria-hidden="true">ls applications-web/</p>
+    <h2 class="titre-section">Applications web</h2>
     <p class="chapeau">Des applications complètes, déployées en ligne.</p>
     <article class="fichier apparait" id="p-facturation">
       <div class="onglet">facturation-freelance <span class="statut">en production</span></div>
@@ -407,7 +446,8 @@ footer .invite { margin: 0 0 10px; }
   </section>
 
   <section id="autres">
-    <h2 class="titre-section">ls autres-projets/</h2>
+    <p class="commande" aria-hidden="true">ls autres-projets/</p>
+    <h2 class="titre-section">Autres projets</h2>
     <p class="chapeau">Sécurité des données, cartographie et IA appliquée.</p>
     <div class="grille">
       <article class="fichier apparait" id="p-secure">
@@ -454,7 +494,8 @@ footer .invite { margin: 0 0 10px; }
   </section>
 
   <section id="activite">
-    <h2 class="titre-section">git log --since="1 year"</h2>
+    <p class="commande" aria-hidden="true">git log --since="1 year"</p>
+    <h2 class="titre-section">Activité GitHub</h2>
     <p class="chapeau">Mes deux comptes GitHub réunis : DiabloBsr, celui que j'utilise aujourd'hui, et <span style="white-space:nowrap">olivio-bassir</span>, celui de mon travail chez Agentova.</p>
     <div class="fichier apparait">
       <div class="onglet">contributions <span class="statut" id="releve">relevé quotidien</span></div>
@@ -480,7 +521,8 @@ footer .invite { margin: 0 0 10px; }
   </section>
 
   <section id="parcours">
-    <h2 class="titre-section">cat parcours.log</h2>
+    <p class="commande" aria-hidden="true">cat parcours.log</p>
+    <h2 class="titre-section">Parcours</h2>
     <p class="chapeau">Du plus récent au plus ancien.</p>
     <ol class="journal apparait">
       <li><span class="hash">a7f3c21</span> <span class="quand">mars 2026 – octobre 2026</span><b>Agentova · développeur web et créateur de contenus vidéo IA</b><span class="desc">Produit SaaS d'agents IA, et refonte Next.js de la plateforme d'un cabinet d'avocats qui traite des données de santé. 231 PR fusionnées.</span></li>
@@ -647,12 +689,14 @@ footer .invite { margin: 0 0 10px; }
   const barre = document.getElementById("barre");
   const liens = [...document.querySelectorAll(".sommaire a")];
   const sections = liens.map((a) => document.querySelector(a.getAttribute("href")));
+  let dernier = -1;
   function auDefilement() {
     const h = document.documentElement;
     barre.style.width = ((h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100).toFixed(1) + "%";
     let actif = 0;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) actif = i; });
     liens.forEach((a, i) => a.classList.toggle("actif", i === actif && h.scrollTop > 200));
+    if (actif !== dernier) { dernier = actif; const m = liens[actif].parentElement; m.scrollTo({ left: liens[actif].offsetLeft - m.clientWidth / 2 + liens[actif].offsetWidth / 2, behavior: calme ? "auto" : "smooth" }); }
   }
   addEventListener("scroll", auDefilement, { passive: true }); auDefilement();
 
@@ -670,16 +714,21 @@ footer .invite { margin: 0 0 10px; }
     });
   }
 
-  // Zoom sur les captures (clic, puis clic ou Échap pour fermer).
-  document.querySelectorAll(".galerie img").forEach((img) => img.addEventListener("click", () => {
-    const z = document.createElement("div");
-    z.className = "zoom"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", img.alt); z.tabIndex = -1;
-    z.appendChild(img.cloneNode());
-    const fermer = () => { z.remove(); removeEventListener("keydown", touche); };
-    const touche = (e) => { if (e.key === "Escape") fermer(); };
-    z.addEventListener("click", fermer); addEventListener("keydown", touche);
-    document.body.appendChild(z); z.focus();
-  }));
+  // Zoom sur les captures : clic ou Entrée pour ouvrir ; clic, Échap ou Entrée pour fermer.
+  document.querySelectorAll(".galerie img").forEach((img) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "agrandir"; b.setAttribute("aria-label", "Agrandir la capture : " + img.alt);
+    img.replaceWith(b); b.appendChild(img);
+    b.addEventListener("click", () => {
+      const z = document.createElement("dialog"), fermer = document.createElement("button");
+      z.className = "zoom"; z.setAttribute("aria-label", img.alt);
+      fermer.type = "button"; fermer.className = "fermer"; fermer.textContent = "fermer ✕";
+      z.append(img.cloneNode(), fermer);
+      z.addEventListener("click", () => z.close());
+      z.addEventListener("close", () => { z.remove(); b.focus({ preventScroll: true }); });
+      document.body.appendChild(z); z.showModal();
+    });
+  });
 })();
 </script>
 </body>
