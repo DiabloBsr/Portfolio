@@ -43,17 +43,21 @@ main, header, footer, nav { position: relative; z-index: 1; }
 .invite .tape { color: var(--texte); }
 .curseur { display: inline-block; width: 9px; height: 18px; background: var(--accent); vertical-align: -3px; margin-left: 2px; animation: clignote 1.05s steps(1) infinite; }
 @keyframes clignote { 50% { opacity: 0; } }
+.accroche { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.apercu { position: relative; display: block; padding-bottom: 34px; }
+.apercu img { display: block; width: 100%; height: auto; }
+.apercu .telephone { position: absolute; right: -14px; bottom: 0; width: 25%; border-width: 4px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+.promesse { max-width: 34ch; margin: 22px 0 0; font-size: clamp(20px, 2.4vw, 25px); line-height: 1.35; text-wrap: balance; }
+.dispo { margin: 16px 0 0; font: 14px var(--mono); color: var(--vert); }
+.dispo::before { content: "●"; margin-right: 8px; }
 h1 { margin: 0; font: 700 clamp(30px, 6vw, 60px)/1.04 var(--mono); letter-spacing: -1.5px; text-wrap: balance; }
 h1 span { display: block; color: var(--doux); font-weight: 500; }
 .role { margin: 14px 0 0; font: 500 14px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
-.defile { margin: 22px 0 0; font-size: clamp(18px, 2.4vw, 22px); color: var(--doux); }
-.mots { display: inline-grid; vertical-align: bottom; height: 1.5em; overflow: hidden; color: var(--texte); font: 600 1em var(--mono); }
-.mots span { grid-area: 1 / 1; animation: mot 12s infinite; opacity: 0; }
-.mots span:nth-child(2) { animation-delay: 3s; } .mots span:nth-child(3) { animation-delay: 6s; } .mots span:nth-child(4) { animation-delay: 9s; }
-@keyframes mot { 0% { opacity: 0; transform: translateY(80%); } 3%, 22% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-80%); } }
 .intro { max-width: 62ch; margin: 18px 0 0; color: var(--doux); }
 .liens { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .liens a { font: 500 14px var(--mono); color: var(--texte); text-decoration: none; border: 1px solid var(--ligne); background: var(--fond-2); border-radius: 6px; padding: 8px 13px; transition: border-color .2s, color .2s; }
+.liens a.principal { color: var(--fond); background: var(--accent); border-color: var(--accent); }
+.liens a.principal:hover { color: var(--fond); }
 .liens a:hover { border-color: var(--accent); color: var(--accent); }
 .chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
 .chiffres div { background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px; padding: 18px; }
@@ -87,9 +91,11 @@ section { padding-top: 64px; scroll-margin-top: 50px; }
 .pile { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 14px 0 18px; }
 .pile li { font: 12.5px var(--mono); color: var(--doux); border: 1px solid var(--ligne); border-radius: 4px; padding: 2px 8px; }
 .ouvrir { display: inline-block; font: 500 14px var(--mono); color: var(--fond); background: var(--accent); text-decoration: none; border-radius: 6px; padding: 9px 14px; transition: transform .15s; }
+.ouvrir.second { color: var(--texte); background: transparent; box-shadow: inset 0 0 0 1px var(--faible); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .ouvrir:hover { transform: translateY(-1px); }
 .ouvrir::after { content: " ↗"; }
-.note { font-size: 14px; color: var(--doux); border-left: 2px solid var(--ligne); padding-left: 12px; margin-top: 16px; }
+.corps p.note { font-size: 14px; color: var(--doux); border-left: 2px solid var(--ligne); padding-left: 12px; margin-top: 16px; }
 
 /* Schéma animé de Claude Voix */
 .schema { margin: 10px 0 18px; overflow-x: auto; background: var(--fond); border: 1px solid var(--ligne); border-radius: 8px; padding: 14px; }
@@ -164,7 +170,8 @@ footer .invite { margin: 0 0 10px; }
 
 @media (max-width: 760px) {
   .chiffres { grid-template-columns: 1fr; }
-  .galerie, .grille, .activite { grid-template-columns: 1fr; }
+  .galerie, .grille, .activite, .accroche { grid-template-columns: 1fr; }
+  .apercu { display: none; }
   .galerie .telephone { max-width: 230px; }
   .corps { padding: 20px; }
   .entete { padding-top: 52px; }
@@ -172,8 +179,6 @@ footer .invite { margin: 0 0 10px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
-  .mots span { opacity: 1; }
-  .mots span:not(:first-child) { display: none; }
   .halo { display: none; }
 }
 </style>
@@ -185,19 +190,29 @@ footer .invite { margin: 0 0 10px; }
 <header class="entete page">
   <img class="logo" src="logo.svg" alt="" width="44" height="44">
   <p class="invite" aria-hidden="true"><b>olivio@antananarivo</b>:~/portfolio$ <span class="tape" id="tape">whoami</span><span class="curseur"></span></p>
+  <div class="accroche">
+  <div>
   <h1>FANOMEZANTSOA <span>Bassir Olivio</span></h1>
   <p class="role">Développeur IA (Claude) &amp; Web · Antananarivo</p>
-  <p class="defile">Je construis avec <span class="mots" aria-label="Claude Code, des serveurs MCP, Next.js et l'automatisation"><span>Claude Code</span><span>des serveurs MCP</span><span>Next.js</span><span>l'automatisation</span></span></p>
-  <p class="intro">Je fais de Claude un outil de travail : skills, connecteurs MCP, automatisations. Et je construis les applications web qui vont avec. Voici une sélection de mes projets, avec leur code.</p>
+  <p class="promesse">Je construis des applications web et j'automatise les tâches répétitives avec Claude.</p>
+  <p class="intro">De la base de données à l'interface, avec Next.js, React et Django. Pour l'automatisation&nbsp;: skills, connecteurs MCP et lecture de documents.</p>
+  <p class="dispo">Ouvert aux missions freelance et aux postes</p>
   <div class="liens">
-    <a href="mailto:oliviofanomezantsoa@gmail.com">oliviofanomezantsoa@gmail.com</a>
+    <a class="principal" href="mailto:oliviofanomezantsoa@gmail.com?subject=Prise%20de%20contact%20depuis%20le%20portfolio">me contacter</a>
+    <a href="#ia">voir les projets</a>
     <a href="https://www.linkedin.com/in/olivio-fanomezantsoa-8a3559315/">LinkedIn ↗</a>
     <a href="https://github.com/DiabloBsr">GitHub ↗</a>
   </div>
+  </div>
+  <a class="apercu" href="#web" aria-label="Voir les applications web">
+    <div class="navigateur"><img src="images/dominos-clan-3-partie.jpg" alt="" width="1400" height="876"></div>
+    <div class="telephone"><img src="images/collecte-3-formulaire-mobile.jpg" alt="" width="420" height="908"></div>
+  </a>
+  </div>
   <div class="chiffres">
     <div class="apparait"><b data-cible="231">231</b><span>PR fusionnées chez Agentova, en six mois</span></div>
-    <div class="apparait"><b data-cible="1869">1869</b><span>contributions GitHub sur un an</span></div>
-    <div class="apparait"><b data-cible="7">7</b><span>projets publics, avec leur code</span></div>
+    <div class="apparait"><b data-cible="1869">1869</b><span>contributions GitHub, d'avril à octobre 2026</span></div>
+    <div class="apparait"><b data-cible="8">8</b><span>projets présentés, avec leur code</span></div>
   </div>
 </header>
 
@@ -232,7 +247,7 @@ footer .invite { margin: 0 0 10px; }
           </svg>
         </div>
         <ul class="points">
-          <li>Un connecteur MCP d'une vingtaine d'outils (tâches, code, git, prise de notes) pour piloter le travail à la voix.</li>
+          <li>Un connecteur MCP d'une vingtaine d'outils (tâches, code, git, prise de notes) pour piloter le travail à la voix. Ce connecteur est privé : il n'est pas dans le dépôt public.</li>
           <li>Chaque réponse est réécrite en phrases parlées : tableaux expliqués, commandes décrites, jamais épelées.</li>
           <li>Le lecteur interroge le son de Windows pour savoir si une application enregistre le micro : pas de voix pendant une dictée.</li>
           <li>Trois voix de secours en cascade, et un journal qui dit pourquoi une lecture a échoué.</li>
@@ -262,14 +277,15 @@ footer .invite { margin: 0 0 10px; }
           <li>Rapport, exports Excel, CSV (compatible Excel français) et JSON.</li>
         </ul>
         <ul class="pile"><li>React</li><li>TypeScript</li><li>Vite</li><li>Supabase</li><li>PWA</li></ul>
-        <a class="ouvrir" href="https://github.com/DiabloBsr/collecte">voir le code</a>
+        <div class="actions"><a class="ouvrir" href="demo/collecte/">essayer la démo</a><a class="ouvrir second" href="https://github.com/DiabloBsr/collecte">voir le code</a></div>
+        <p class="note">Démo sans compte, avec une enquête fictive. Les réponses saisies restent dans le navigateur.</p>
       </div>
     </article>
   </section>
 
   <section id="web">
     <h2 class="titre-section">ls applications-web/</h2>
-    <p class="chapeau">Des applications complètes, en production ou utilisées chaque semaine.</p>
+    <p class="chapeau">Des applications complètes, déployées en ligne.</p>
     <article class="fichier apparait">
       <div class="onglet">facturation-freelance <span class="statut">en production</span></div>
       <div class="corps">
@@ -302,7 +318,8 @@ footer .invite { margin: 0 0 10px; }
           <li>Moteur de jeu séparé et testé, dans un monorepo client, serveur et moteur.</li>
         </ul>
         <ul class="pile"><li>React</li><li>TypeScript</li><li>Socket.io</li><li>LiveKit</li><li>chess.js</li><li>Docker</li></ul>
-        <a class="ouvrir" href="https://github.com/DiabloBsr/dominos-clan">voir le code</a>
+        <div class="actions"><a class="ouvrir" href="https://dominos-clan.onrender.com">ouvrir le jeu</a><a class="ouvrir second" href="https://github.com/DiabloBsr/dominos-clan">voir le code</a></div>
+        <p class="note">Hébergement gratuit : après une pause, le premier chargement peut prendre une minute. Une partie se joue à deux au moins.</p>
       </div>
     </article>
   </section>
@@ -355,8 +372,8 @@ footer .invite { margin: 0 0 10px; }
   </section>
 
   <section id="activite">
-    <h2 class="titre-section">git log --since="6 months"</h2>
-    <p class="chapeau">Mon activité GitHub chez Agentova. Le code est privé, mais le rythme se voit, de fin avril à aujourd'hui.</p>
+    <h2 class="titre-section">git log --until="2026-10-26"</h2>
+    <p class="chapeau">Mon activité GitHub de fin avril au 26 octobre 2026 : surtout du code privé chez Agentova, et quelques projets personnels.</p>
     <div class="fichier apparait">
       <div class="onglet">contributions <span class="statut">compte professionnel</span></div>
       <div class="corps activite">
@@ -366,7 +383,7 @@ footer .invite { margin: 0 0 10px; }
           <div class="legende-cases" aria-hidden="true">moins <i style="background:#1d1f23"></i><i style="background:#4a2c1d"></i><i style="background:#7a4326"></i><i style="background:#b8693e"></i><i style="background:#f09a68"></i> plus</div>
         </div>
         <div class="totaux">
-          <div><b data-cible="1869">1869</b><span>contributions en un an</span></div>
+          <div><b data-cible="1869">1869</b><span>contributions en six mois</span></div>
           <div><b data-cible="128">128</b><span>jours actifs</span></div>
           <div><b data-cible="74">74</b><span>contributions en une seule journée, au plus</span></div>
           <a class="lien-code" href="https://github.com/olivio-bassir">voir sur GitHub</a>
